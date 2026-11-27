@@ -80,6 +80,28 @@ Phase 1 deliberately uses local storage and seed data so the entire frontend is 
 
 ---
 
+## Deployment (Vercel)
+
+The repo deploys as a single Vercel project:
+
+- `frontend/` is built by Vite into `frontend/dist` (static site + SPA fallback).
+- `api/[...path].js` hands every `/api/*` request to the Express app in `backend/app.js`, which runs as one Vercel Function.
+- `/uploads/*` is rewritten through the same function. Uploads use `/tmp/estatiq-uploads`, which is writable but **ephemeral** — files disappear when the function instance is recycled.
+
+Required Vercel environment variables: `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_NAME`, `JWT_SECRET`, `JWT_EXPIRES_IN`, `CORS_ORIGIN`, `UPLOAD_DIR`.
+
+> **Current deployment state:** the DB values are placeholders pointing at `127.0.0.1`, so the frontend runs on its clearly-labelled demo data and API data routes return errors. To switch the site to live API data, set real external MySQL values in Vercel, import `backend/sql/schema.sql` + `backend/scripts/seed.js`, then set `VITE_API_URL=/api` and redeploy.
+
+Useful commands:
+
+```bash
+npx vercel --prod          # deploy current folder to production
+npx vercel env ls          # inspect environment variables
+npx vercel logs <url>      # inspect runtime logs
+```
+
+---
+
 ## Design tokens
 
 | Token | Colour |
