@@ -1,0 +1,396 @@
+/* ==========================================================================
+   ESTATIQ — interactive map & true 360° tour
+   ========================================================================== */
+
+/* ---------- Map view ---------- */
+
+.map-view {
+  position: relative;
+  width: 100%;
+  height: var(--map-height, 560px);
+  min-height: 320px;
+  overflow: hidden;
+  background: var(--ivory);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+}
+
+.map-view__canvas { width: 100%; height: 100%; }
+
+.map-view--fallback {
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: var(--white);
+}
+
+.map-view__fallback {
+  max-width: 540px;
+  padding: 40px 24px;
+  text-align: center;
+}
+
+.map-view__fallback-icon {
+  width: 62px;
+  height: 62px;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 18px;
+  border-radius: 50%;
+  background: rgba(198, 168, 120, 0.14);
+  color: var(--gold);
+}
+
+.map-view__fallback h3 { font-size: 26px; margin-bottom: 12px; }
+
+.map-view__fallback p { color: var(--slate); font-size: 13px; line-height: 1.75; }
+
+.map-view__fallback code {
+  padding: 2px 6px;
+  border-radius: 5px;
+  background: var(--ivory);
+  color: var(--obsidian);
+  font-size: 12px;
+}
+
+.map-view__legend {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: var(--shadow-sm);
+  color: var(--obsidian);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  pointer-events: none;
+}
+
+.map-view__legend svg { color: var(--gold); }
+
+.map-view__error {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 8px;
+  max-width: min(420px, calc(100% - 28px));
+  padding: 11px 14px;
+  border: 1px solid rgba(198, 168, 120, 0.5);
+  border-radius: var(--radius-sm);
+  background: rgba(245, 242, 236, 0.97);
+  box-shadow: var(--shadow-sm);
+  color: var(--forest);
+  font-size: 11px;
+  line-height: 1.5;
+  pointer-events: none;
+}
+
+.map-view__error svg { flex-shrink: 0; margin-top: 1px; color: var(--gold); }
+
+.map-view .mapboxgl-popup-content {
+  padding: 0;
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  font-family: var(--sans);
+}
+
+.map-view .mapboxgl-popup-close-button {
+  z-index: 2;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  color: var(--obsidian);
+  font-size: 19px;
+  line-height: 1;
+}
+
+.map-popup__image { width: 100%; height: 132px; object-fit: cover; background: #d9d9d5; }
+
+.map-popup__body { padding: 16px 18px 18px; }
+
+.map-popup__title {
+  display: block;
+  font-family: var(--serif);
+  font-size: 19px;
+  line-height: 1.2;
+  color: var(--obsidian);
+}
+
+.map-popup__title:hover { color: #8a6f45; }
+
+.map-popup__location {
+  margin: 6px 0 8px;
+  color: var(--slate);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.map-popup__price {
+  display: block;
+  color: var(--gold);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.map-popup__link {
+  display: inline-block;
+  margin-top: 10px;
+  padding-bottom: 3px;
+  border-bottom: 1px solid var(--gold);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--obsidian);
+}
+
+/* ---------- Map explorer page ---------- */
+
+.map-explorer__main { padding-top: 40px; padding-bottom: 96px; }
+
+.map-explorer__controls {
+  display: grid;
+  grid-template-columns: minmax(200px, 1.4fr) minmax(150px, 1fr) minmax(170px, 1fr) auto;
+  gap: 18px;
+  align-items: end;
+  margin-bottom: 26px;
+  padding: 20px 22px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+}
+
+.map-explorer__controls .filter-group { margin-bottom: 0; }
+
+.map-explorer__control-label {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--slate);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.map-explorer__toggle {
+  display: inline-flex;
+  gap: 3px;
+  padding: 3px;
+  background: var(--ivory);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+}
+
+.map-explorer__toggle button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 34px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--slate);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.map-explorer__toggle button:hover { color: var(--obsidian); }
+
+.map-explorer__toggle button.is-active {
+  background: var(--gold);
+  color: var(--obsidian);
+}
+
+.map-explorer__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+/* ---------- True 360° virtual tour ---------- */
+
+.virtual-tour-viewer {
+  padding: 24px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.virtual-tour-viewer__head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 18px;
+}
+
+.virtual-tour-viewer__head h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 26px;
+}
+
+.virtual-tour-viewer__head h3 svg { color: var(--gold); }
+
+.virtual-tour-viewer__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.virtual-tour-viewer__stage {
+  position: relative;
+  height: 480px;
+  overflow: hidden;
+  background: var(--obsidian);
+  border-radius: var(--radius);
+}
+
+.virtual-tour-viewer__canvas { width: 100%; height: 100%; }
+
+.virtual-tour-viewer__loading,
+.virtual-tour-viewer__error {
+  position: absolute;
+  top: 16px;
+  left: 50%;
+  z-index: 3;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: calc(100% - 32px);
+  margin: 0;
+  padding: 10px 16px;
+  border-radius: var(--radius-sm);
+  background: rgba(17, 19, 24, 0.9);
+  color: var(--ivory);
+  font-size: 12px;
+  text-align: center;
+}
+
+.virtual-tour-viewer__error { border: 1px solid rgba(198, 168, 120, 0.6); }
+
+.virtual-tour-viewer__scenes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.virtual-tour-viewer__scene {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--ivory);
+  color: var(--forest);
+  font-size: 11px;
+  font-weight: 700;
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.virtual-tour-viewer__scene:hover { border-color: var(--gold); }
+
+.virtual-tour-viewer__scene.is-active {
+  border-color: var(--gold);
+  background: rgba(198, 168, 120, 0.16);
+  color: var(--obsidian);
+}
+
+.virtual-tour-viewer__placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 340px;
+  padding: 48px 24px;
+  border: 1px dashed rgba(17, 19, 24, 0.18);
+  border-radius: var(--radius);
+  background: var(--ivory);
+  text-align: center;
+}
+
+.virtual-tour-viewer__placeholder-icon {
+  width: 66px;
+  height: 66px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 18px;
+  border-radius: 50%;
+  background: rgba(198, 168, 120, 0.14);
+  color: var(--gold);
+}
+
+.virtual-tour-viewer__placeholder h4 { font-size: 25px; margin-bottom: 10px; }
+
+.virtual-tour-viewer__placeholder p {
+  max-width: 480px;
+  color: var(--slate);
+  font-size: 13px;
+  line-height: 1.75;
+}
+
+.virtual-tour-viewer:fullscreen {
+  display: flex;
+  flex-direction: column;
+  width: 100vw;
+  height: 100vh;
+  padding: 22px;
+  border: 0;
+  border-radius: 0;
+  background: var(--obsidian);
+  color: var(--ivory);
+}
+
+.virtual-tour-viewer:fullscreen .virtual-tour-viewer__stage { flex: 1; height: auto; }
+
+.virtual-tour-viewer:fullscreen .virtual-tour-viewer__head h3 { color: var(--ivory); }
+
+.virtual-tour-viewer:fullscreen .virtual-tour-viewer__actions .btn--outline-dark {
+  border-color: rgba(255, 255, 255, 0.35);
+  color: var(--ivory);
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 1080px) {
+  .map-explorer__controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .map-explorer__view-control { grid-column: 1 / -1; }
+  .map-explorer__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 640px) {
+  .map-explorer__main { padding-top: 28px; padding-bottom: 72px; }
+  .map-explorer__controls { grid-template-columns: 1fr; padding: 18px; }
+  .map-explorer__view-control { grid-column: auto; }
+  .map-explorer__grid { grid-template-columns: 1fr; }
+
+  .map-view { max-height: 420px; }
+  .map-view__legend { right: 10px; bottom: 10px; font-size: 10px; }
+  .map-view__fallback h3 { font-size: 22px; }
+
+  .virtual-tour-viewer { padding: 16px; }
+  .virtual-tour-viewer__head { flex-direction: column; align-items: flex-start; }
+  .virtual-tour-viewer__head h3 { font-size: 22px; }
+  .virtual-tour-viewer__stage { height: 360px; }
+  .virtual-tour-viewer__placeholder { min-height: 300px; padding: 36px 18px; }
+  .virtual-tour-viewer__actions .btn { padding: 9px 13px; font-size: 10px; }
+}

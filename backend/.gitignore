@@ -1,0 +1,10 @@
+node_modules/
+.env
+.env.*
+!.env.example
+npm-debug.log*
+*.log
+
+# Uploaded files are runtime data; keep the directory in git with a placeholder
+uploads/*
+!uploads/.gitkeep
