@@ -82,11 +82,11 @@ Phase 1 deliberately uses local storage and seed data so the entire frontend is 
 
 ## Deployment (Vercel)
 
-The repo deploys as a single Vercel project:
+The repo deploys as a single Vercel project with two Services:
 
-- `frontend/` is built by Vite into `frontend/dist` (static site + SPA fallback).
-- `api/[...path].js` hands every `/api/*` request to the Express app in `backend/app.js`, which runs as one Vercel Function.
-- `/uploads/*` is rewritten through the same function. Uploads use `/tmp/estatiq-uploads`, which is writable but **ephemeral** — files disappear when the function instance is recycled.
+- `frontend/` is built by Vite into `frontend/dist` (static site + SPA fallback) and serves `/`.
+- `backend/` runs the Express app from `backend/app.js` and serves `/api/*` and `/uploads/*`.
+- `/uploads/*` images are written to `/tmp/estatiq-uploads`, which is writable but **ephemeral** — files disappear when the service instance is recycled.
 
 Required Vercel environment variables: `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_NAME`, `JWT_SECRET`, `JWT_EXPIRES_IN`, `CORS_ORIGIN`, `UPLOAD_DIR`.
 
